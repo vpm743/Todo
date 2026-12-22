@@ -5,7 +5,10 @@ label1 = fsg.Text("Add Todo Item")
 input1 = fsg.InputText(tooltip="Enter Todo",key="todo")
 add_button=fsg.Button("Add")
 
-window = fsg.Window("Todo App",layout=[[label1,input1,add_button]])
+list_box = fsg.Listbox(values=functions1.get_todos() ,key="todos_list",enable_events=True,size=[45,10])
+Edit_button=fsg.Button("Edit")
+
+window = fsg.Window("Todo App",layout=[[label1,input1,add_button],[list_box,Edit_button]])
 while True:
     event,value = window.read()
     print(event)
@@ -19,6 +22,6 @@ while True:
 
         case fsg.WIN_CLOSED:
             break
-    
+
 
 window.close()
