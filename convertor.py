@@ -1,4 +1,5 @@
 import FreeSimpleGUI as fsg
+import functions as functions1
 
 label1 = fsg.Text("Select file to convert")
 input1 = fsg.Input()
