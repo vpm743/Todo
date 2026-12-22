@@ -21,6 +21,7 @@ while True:
             new_todo = value["todo"] + "\n"
             todos.append(new_todo)
             functions1.write_todos(todos)
+            print(todos)
 
         case fsg.WIN_CLOSED:
             break
