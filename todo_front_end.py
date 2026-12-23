@@ -21,7 +21,15 @@ while True:
             new_todo = value["todo"] + "\n"
             todos.append(new_todo)
             functions1.write_todos(todos)
-            print(todos)
+    match(event):
+        case"Edit":
+            todo_edit = value['todos'][0]
+            new_todo = value['todo']
+
+            todos = functions1.get_todos()
+            index = todos.index(todo_edit)
+            todos[index] = new_todo
+    
 
         case fsg.WIN_CLOSED:
             break
