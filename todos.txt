@@ -1,6 +1,6 @@
 go to gym
-Send Mail
-send mail
+Sent
+Mail already sent
 send mail
 send mail
 send mail
@@ -13,3 +13,4 @@ send mail
 send mail
 Go to Shop
 got to market
+Hey to 55

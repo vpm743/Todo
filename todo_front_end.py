@@ -12,27 +12,31 @@ Edit_button=fsg.Button("Edit")
 
 window = fsg.Window("Todo App",layout=[[label1,input1,add_button],[list_box,Edit_button]])
 while True:
-    event,value = window.read()
-    print(event)
-    print(value)
-    match(event):
-        case "Add":
+    event, values = window.read()
+    if event == fsg.WIN_CLOSED:
+        break
+
+    if event == "Add":
+        new_todo = values["todo"].strip()
+        if new_todo:
             todos = functions1.get_todos()
-            new_todo = value["todo"] + "\n"
-            todos.append(new_todo)
+            todos.append(new_todo + "\n")
             functions1.write_todos(todos)
-    match(event):
-        case"Edit":
-            todo_edit = value['todos'][0]
-            new_todo = value['todo']
+            window["todos_list"].update(values=todos)
+            window["todo"].update(value="")
 
+    elif event == "Edit":
+        selected_todos = values.get("todos_list", [])
+        new_todo = values["todo"].strip()
+        if selected_todos and new_todo:
             todos = functions1.get_todos()
-            index = todos.index(todo_edit)
-            todos[index] = new_todo
-    
-
-        case fsg.WIN_CLOSED:
-            break
+            old_todo = selected_todos[0]
+            if old_todo in todos:
+                index = todos.index(old_todo)
+                todos[index] = new_todo + "\n"
+                functions1.write_todos(todos)
+                window["todos_list"].update(values=todos)
+                window["todo"].update(value="")
 
 
 window.close()
